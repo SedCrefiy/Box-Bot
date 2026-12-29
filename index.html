@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Grok Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tela inteira do rostinho (clicável para abrir configurações) -->
+  <main id="faceScreen" class="face-screen" title="Toque para abrir configurações" aria-label="Rostinho do Grok Bot">
+    <div id="botFace" class="bot-face emotion-neutral">
+      <!-- Bochechas / Corado -->
+      <div class="cheeks">
+        <span class="cheek left"></span>
+        <span class="cheek right"></span>
+      </div>
+
+      <!-- Olhos -->
+      <div class="eyes-row">
+        <div class="eye left">
+          <div class="pupil"></div>
+          <div class="eyelid"></div>
+        </div>
+        <div class="eye right">
+          <div class="pupil"></div>
+          <div class="eyelid"></div>
+        </div>
+      </div>
+
+      <!-- Boca -->
+      <div class="mouth-wrap">
+        <div class="mouth"></div>
+      </div>
+
+      <!-- Efeito extra (Zzz, coração, gota, etc.) -->
+      <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <!-- Painel de configurações (só aparece ao clicar/tocar na tela) -->
+  <aside id="settingsPanel" class="settings-panel hidden" role="dialog" aria-modal="true" aria-label="Configurações do Grok Bot">
+    <div class="settings-inner">
+      <div class="settings-header">
+        <h2>Grok Bot</h2>
+        <button id="closeBtn" class="icon-btn" type="button" aria-label="Fechar configurações">✕</button>
+      </div>
+
+      <section class="setting-group">
+        <h3>Emoção</h3>
+        <div id="emotionGrid" class="chip-grid">
+          <button type="button" class="chip" data-emotion="neutral">Normal</button>
+          <button type="button" class="chip" data-emotion="happy">Feliz</button>
+          <button type="button" class="chip" data-emotion="love">Apaixonado</button>
+          <button type="button" class="chip" data-emotion="surprised">Surpreso</button>
+          <button type="button" class="chip" data-emotion="angry">Bravo</button>
+          <button type="button" class="chip" data-emotion="sad">Triste</button>
+          <button type="button" class="chip" data-emotion="sleepy">Soninho</button>
+          <button type="button" class="chip" data-emotion="wink">Piscando</button>
+          <button type="button" class="chip" data-emotion="thinking">Pensando</button>
+          <button type="button" class="chip" data-emotion="glitch">Maluco</button>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3>Cor do rosto</h3>
+        <div id="colorPalette" class="color-grid">
+          <button type="button" class="color-dot" data-color="#00f0ff" style="--dot:#00f0ff" title="Ciano"></button>
+          <button type="button" class="color-dot" data-color="#39ff14" style="--dot:#39ff14" title="Verde Neon"></button>
+          <button type="button" class="color-dot" data-color="#ff4fd8" style="--dot:#ff4fd8" title="Rosa"></button>
+          <button type="button" class="color-dot" data-color="#ffb800" style="--dot:#ffb800" title="Amarelo"></button>
+          <button type="button" class="color-dot" data-color="#ff3b30" style="--dot:#ff3b30" title="Vermelho"></button>
+          <button type="button" class="color-dot" data-color="#a855f7" style="--dot:#a855f7" title="Roxo"></button>
+          <button type="button" class="color-dot" data-color="#ffffff" style="--dot:#ffffff" title="Branco"></button>
+          <label class="color-custom" title="Cor personalizada">
+            <input id="customColor" type="color" value="#00f0ff" />
+            <span>+</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3>Comportamento</h3>
+        <label class="toggle-row">
+          <span>Piscar automático</span>
+          <input id="autoBlinkToggle" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Olhos mexendo sozinhos</span>
+          <input id="autoLookToggle" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Trocar emoção sozinho</span>
+          <input id="autoMoodToggle" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Sons fofinhos</span>
+          <input id="soundToggle" type="checkbox" checked />
+        </label>
+      </section>
+
+      <button id="doneBtn" class="done-btn" type="button">Voltar pro rostinho</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

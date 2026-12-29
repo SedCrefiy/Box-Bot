@@ -1,0 +1,445 @@
+:root {
+  --bg: #000000;
+  --accent: #00f0ff;
+  --eye-x: 0px;
+  --eye-y: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.settings-inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tela do rostinho - limpa e adaptada para telas redondas pequenas */
+.face-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0a0f14 0%, #000000 72%);
+  cursor: pointer;
+}
+
+.bot-face {
+  position: relative;
+  width: min(76vmin, 320px);
+  height: min(76vmin, 320px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  transition: transform 0.25s ease;
+}
+
+.bot-face:active {
+  transform: scale(0.95);
+}
+
+/* Olhos */
+.eyes-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22%;
+  width: 100%;
+}
+
+.eye {
+  position: relative;
+  width: 24%;
+  aspect-ratio: 1 / 1.15;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 65%, transparent);
+  transform: translate(var(--eye-x), var(--eye-y));
+  transition:
+    transform 0.22s ease,
+    border-radius 0.22s ease,
+    height 0.14s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    clip-path 0.22s ease;
+  overflow: hidden;
+}
+
+.eye.blink {
+  transform: translate(var(--eye-x), var(--eye-y)) scaleY(0.1);
+}
+
+.pupil {
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  top: 18%;
+  left: 18%;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.eyelid {
+  position: absolute;
+  inset: -4%;
+  background: #000;
+  transform: translateY(-102%);
+  transition: transform 0.22s ease;
+}
+
+/* Bochechas */
+.cheeks {
+  position: absolute;
+  top: 56%;
+  width: 82%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cheek {
+  width: 16%;
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background: #ff5fa2;
+  filter: blur(5px);
+}
+
+/* Boca */
+.mouth-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 16%;
+}
+
+.mouth {
+  width: 26%;
+  height: 55%;
+  border-bottom: min(2.2vmin, 7px) solid var(--accent);
+  border-radius: 0 0 999px 999px;
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--accent) 60%, transparent);
+  transition: all 0.22s ease;
+}
+
+/* Efeitos flutuantes (Zzz, corações, ?) */
+.fx-layer {
+  position: absolute;
+  top: 4%;
+  right: 8%;
+  font-size: min(10vmin, 34px);
+  color: var(--accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+  pointer-events: none;
+  font-weight: 700;
+}
+
+/* ===== EMOÇÕES ===== */
+.bot-face.emotion-happy .eye {
+  border-radius: 999px 999px 25% 25%;
+  transform: translate(var(--eye-x), var(--eye-y)) scaleY(0.75);
+}
+.bot-face.emotion-happy .cheeks {
+  opacity: 0.7;
+}
+.bot-face.emotion-happy .mouth {
+  width: 34%;
+  height: 85%;
+  border: none;
+  background: var(--accent);
+  border-radius: 10px 10px 999px 999px;
+}
+
+.bot-face.emotion-love .eye {
+  background: #ff4fd8;
+  box-shadow: 0 0 24px rgba(255, 79, 216, 0.75);
+  clip-path: polygon(50% 90%, 10% 50%, 10% 25%, 30% 10%, 50% 28%, 70% 10%, 90% 25%, 90% 50%);
+  border-radius: 0;
+}
+.bot-face.emotion-love .pupil { opacity: 0; }
+.bot-face.emotion-love .cheeks { opacity: 0.85; }
+.bot-face.emotion-love .mouth {
+  width: 24%;
+  border-bottom-color: #ff4fd8;
+}
+
+.bot-face.emotion-surprised .eye {
+  transform: translate(var(--eye-x), var(--eye-y)) scale(1.18);
+}
+.bot-face.emotion-surprised .mouth {
+  width: 14%;
+  height: 95%;
+  border: min(1.8vmin, 6px) solid var(--accent);
+  border-radius: 50%;
+}
+
+.bot-face.emotion-angry .eye.left {
+  transform: translate(var(--eye-x), var(--eye-y)) rotate(16deg) scaleY(0.72);
+  border-radius: 20% 20% 60% 60%;
+}
+.bot-face.emotion-angry .eye.right {
+  transform: translate(var(--eye-x), var(--eye-y)) rotate(-16deg) scaleY(0.72);
+  border-radius: 20% 20% 60% 60%;
+}
+.bot-face.emotion-angry .mouth {
+  width: 24%;
+  height: 45%;
+  border-bottom: none;
+  border-top: min(2.2vmin, 7px) solid var(--accent);
+  border-radius: 999px 999px 0 0;
+}
+
+.bot-face.emotion-sad .eye {
+  transform: translate(var(--eye-x), calc(var(--eye-y) + 6%)) scaleY(0.78);
+}
+.bot-face.emotion-sad .eye.left { transform: translate(var(--eye-x), 6%) rotate(-10deg) scaleY(0.78); }
+.bot-face.emotion-sad .eye.right { transform: translate(var(--eye-x), 6%) rotate(10deg) scaleY(0.78); }
+.bot-face.emotion-sad .mouth {
+  width: 26%;
+  height: 50%;
+  border-bottom: none;
+  border-top: min(2vmin, 6px) solid var(--accent);
+  border-radius: 999px 999px 0 0;
+}
+
+.bot-face.emotion-sleepy .eye {
+  transform: translate(var(--eye-x), var(--eye-y)) scaleY(0.16);
+  border-radius: 999px;
+}
+.bot-face.emotion-sleepy .pupil { opacity: 0; }
+.bot-face.emotion-sleepy .mouth {
+  width: 12%;
+  height: 35%;
+  border: min(1.5vmin, 5px) solid var(--accent);
+  border-radius: 50%;
+}
+.bot-face.emotion-sleepy .fx-layer {
+  animation: floatZ 2s ease-in-out infinite;
+}
+
+.bot-face.emotion-wink .eye.right {
+  transform: translate(var(--eye-x), var(--eye-y)) scaleY(0.14);
+  border-radius: 999px;
+}
+.bot-face.emotion-wink .mouth {
+  width: 28%;
+  transform: rotate(-8deg);
+}
+
+.bot-face.emotion-thinking .eye {
+  transform: translate(12%, -10%) scaleY(0.88);
+}
+.bot-face.emotion-thinking .mouth {
+  width: 18%;
+  height: 0;
+  border-bottom: min(2vmin, 6px) solid var(--accent);
+  border-radius: 999px;
+  transform: translateX(12%) rotate(-6deg);
+}
+
+.bot-face.emotion-glitch {
+  animation: glitchShake 0.35s infinite;
+}
+.bot-face.emotion-glitch .eye.left {
+  transform: translate(-6%, 4%) scale(1.1, 0.55);
+}
+.bot-face.emotion-glitch .eye.right {
+  transform: translate(6%, -6%) scale(0.75, 1.15);
+}
+.bot-face.emotion-glitch .mouth {
+  width: 30%;
+  height: 18%;
+  border: min(1.8vmin, 5px) solid var(--accent);
+  border-radius: 4px;
+}
+
+@keyframes floatZ {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(6px, -10px); opacity: 1; }
+}
+
+@keyframes glitchShake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -1px); }
+  100% { transform: translate(1px, 2px); }
+}
+
+/* ===== PAINEL DE CONFIGURAÇÕES ===== */
+.settings-panel {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 20;
+  transition: opacity 0.2s ease;
+}
+
+.settings-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.settings-inner {
+  width: min(92vw, 340px);
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #11161c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-header h2 {
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.setting-group h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8px;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--dot);
+  cursor: pointer;
+}
+
+.color-dot.active {
+  border-color: #fff;
+  box-shadow: 0 0 10px var(--dot);
+}
+
+.color-custom {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.color-custom input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.toggle-row input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.done-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  margin-top: 4px;
+}
